@@ -14,9 +14,8 @@ sys.include("../sampledata/sub.lua");
 local frame = 0;
 
 -- 同様に、このファイルからのみ使う関数は local にするとよいでしょう。
--- そもそも関数定義も変数定義と代入でしかないですが。
--- local my_local_func;
--- my_local_func = function() ... end と等価です。
+-- 正確にはローカル変数に関数を代入します。
+-- local my_local_func; my_local_func = function() ... end と等価です。
 local function my_local_func()
   ...
 end
@@ -26,11 +25,10 @@ function load()
   ...
 end
 
--- 関数を他のファイルに公開する場合はテーブルにまとめて、テーブルをグローバル変数に入れて公開するとよいと思います。
+-- 関数を他のファイルに公開する場合はテーブルにまとめて、テーブルをグローバル変数として公開するとよいと思います。
 mylib = {};
 -- mylib.myfunc = function() ... end と同じ
 function mylib.myfunc()
   ...
 end
-
 ```
