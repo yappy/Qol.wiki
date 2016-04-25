@@ -331,3 +331,15 @@ K   (string) Z
 V   (boolean) false
 (略)
 ```
+keyinput 引数には、キーボードの名前を表す文字列をキー、押されているかを表す boolean 値を値とするテーブルが渡されていることが分かりました。
+
+```
+[LuaDbg] > eval unyopos
+(table)
+K   (string) y
+V   (number) 350
+K   (string) x
+V   (number) 500
+```
+関数の外側 (チャンクローカル) で宣言したテーブル変数の中身も見えます。
+うにょうにょの座標ですね。
