@@ -88,6 +88,7 @@ Lua では関数は値の一種なので限界はありますが、一番左が�
 パラメータなしで `fr` を呼ぶと、カレントフレームの情報を再度表示します。
 カレントフレームはデバッガに入るたびにスタックトップ (frame #0) に自動的に設定されます。
 
+先ほどの bt で Lua の一番上が frame #2 だったので、`fr 2` を確認してみます。
 ```
 [LuaDbg] > fr 2
 [frame #2] test_error (Lua) @../sampledata/sub.lua:6
@@ -107,6 +108,36 @@ Lua では関数は値の一種なので限界はありますが、一番左が�
       14:
       15: -- file test
  o    16: local a, b, c = sys.readFile("takenoko.txt");
+Local variables:
+Upvalues:
+[  1] _ENV = (table)
+```
+
+test.lua からの呼び出し箇所は `fr 6`。
+```
+[LuaDbg] > fr 6
+[frame #6] ? (main) @../sampledata/test.lua:15
+       5:   int cx = 0, int cy = 0, float angle = 0.0f,
+       6:   float scaleX = 1.0f, float scaleY = 1.0f, float alpha = 1.0f);
+       7:
+       8: void drawString(resourceSetId, resourceId,
+       9:   str *str, int dx, int dy,
+      10:   uint32_t color = 0x000000, int ajustX = 0,
+      11:   float scaleX = 1.0f, float scaleY = 1.0f, float alpha = 1.0f,
+      12:   /* int *nextx = nullptr, int *nexty = nullptr */);
+      13: ]]--
+      14:
+>o    15: sys.include("../sampledata/sub.lua");
+      16:
+ o    17: trace.write("sinki", "sinki", "return", "sinki", "sinki", "gg");
+      18:
+ o    19: local dbg_x, dbg_y = 3, 5;
+      20: local function dbg_test(t)
+ o    21:   if t > 0 then
+ o    22:     trace.write(dbg_y);
+ o    23:     return dbg_test(t - 1);
+      24:   end
+ o    25: end
 Local variables:
 Upvalues:
 [  1] _ENV = (table)
