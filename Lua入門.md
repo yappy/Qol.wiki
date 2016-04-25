@@ -2,6 +2,20 @@
 分かってる言語の一つです。
 ここは Lua 言語自体についての情報なので、ゲームシステムとの連係固有の情報については[[Luaプログラミングガイド]]を見てください。
 
+## エディタ
+
+* Microsoft 製ですが、github のオープンソースで開発されており、Windows/Mac/Linux 対応
+* 統合開発環境ではなくエディタらしいので変な機能がなくインストール、起動が早い、気がする
+  * git とかデバッグとかはあるらしい
+* フォントが見やすい(個人差があります)
+* 対応してる言語が多い(多そう)
+* 正規表現検索あり
+* grep 機能あり
+* 分割表示あり
+* 空白文字の表示可
+
+![vscode](https://cloud.githubusercontent.com/assets/610994/14768325/24c694b4-0a7a-11e6-972f-c1d6cbef1b5e.png)
+
 ## おすすめリンク
 * Lua 5.3 Reference Manual  
 http://www.lua.org/manual/5.3/manual.html  
