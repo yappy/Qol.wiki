@@ -343,3 +343,21 @@ V   (number) 500
 ```
 関数の外側 (チャンクローカル) で宣言したテーブル変数の中身も見えます。
 うにょうにょの座標ですね。
+
+## Lua 式の実行 (eval)
+`eval` コマンドは Lua コードの実行であり、値の書き換えにも使えます(取り扱い注意)。
+
+`unyopos.x, unyopos.y' にそれそれ 0 を代入してみます。
+```
+[LuaDbg] > eval unyopos.x, unyopos.y = 0, 0;
+OK (No return values)
+
+[LuaDbg] > eval unyopos
+(table)
+K   (string) y
+V   (number) 0
+K   (string) x
+V   (number) 0
+```
+
+`c` コマンドで再開してみると、うにょうにょの座標が (0, 0) に変わっています(画像略)。
