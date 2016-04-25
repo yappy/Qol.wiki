@@ -157,6 +157,7 @@ Upvalues:
 Usage: src [-f <file>] [<line>] [-n <numlines>] [-all]
 
 [LuaDbg] > src -all
+(略)
  o    64: function update(keyinput)
  o    65:   trace.perf("update start");
       66:
@@ -175,6 +176,7 @@ Usage: src [-f <file>] [<line>] [-n <numlines>] [-all]
  o    79:   if keyinput["RIGHT"] then
  o    80:     unyopos.x = unyopos.x + amount;
       81:   end
+(略)
 ```
 
 70 行目にブレークポイントを設置してみましょう。
@@ -194,3 +196,11 @@ Breakpoints:
 [@../sampledata/test.lua]
 70
 ```
+
+ブレークポイントを設定したら、`c` (continue) コマンドで実行を再開します。
+
+## 実行再開コマンドの種類
+* `c` 続行(continue)
+* `s` ステップイン(step)
+* `n` ステップオーバー(next)
+* `out` ステップアウト
