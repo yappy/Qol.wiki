@@ -277,7 +277,7 @@ Upvalues:
 
 ### upvalue (上位値)
 この関数の外側の関数で宣言されたローカル変数です。
-ある関数が、どの外側の変数に参照を持つかはコンパイル時に決定され、使わなかった外部変数はここに表示されることもないことに注意してください。
+ある関数が、どの外側の変数に参照を持つかはコンパイル時に決定され、この関数内で使わなかった外部変数はここに表示されることもないことに注意してください。
 `_ENV` はグローバル変数テーブルです(グローバル変数へのアクセスは `_ENV.var` のようにコンパイルされるのでした)。
 
 ### 実行再開コマンドの種類
@@ -285,3 +285,49 @@ Upvalues:
 * `s` ステップイン(step) 次の行まで実行します。関数の中に入った場合、その中の最初の行で停止します。
 * `n` ステップオーバー(next) 次の行まで実行します。関数の中に入った場合、そこから返ってくるまで停止しません。
 * `out` ステップアウト 現在いる関数から抜けるまで実行します。
+
+## 値の評価 (eval)
+では、ローカル変数(グローバル変数も可)の中身を覗いてみましょう。
+値の評価(といよりも Lua コードの実行)には `eval` コマンドを使います。
+
+```
+[LuaDbg] > help eval
+Lua スクリプトの実行
+Usage: eval <lua_script>
+
+引数を連結して Lua スクリプトとしてカレントフレーム上にいるかのように実行します。
+```
+
+```
+Local variables:
+[  1] keyinput = (table)
+[  2] amount = (number) 4
+Upvalues:
+[  1] _ENV = (table)
+[  2] frame = (number) 1
+[  3] unyopos = (table)
+[  4] add_co = (function)
+[  5] colist = (table)
+```
+
+```
+[LuaDbg] > eval keyinput
+(table)
+K   (string) MUTE
+V   (boolean) false
+K   (string) RCONTROL
+V   (boolean) false
+K   (string) COMMA
+V   (boolean) false
+K   (string) NUMLOCK
+V   (boolean) false
+K   (string) CAPITAL
+V   (boolean) false
+K   (string) WEBHOME
+V   (boolean) false
+K   (string) KANA
+V   (boolean) false
+K   (string) Z
+V   (boolean) false
+(略)
+```
