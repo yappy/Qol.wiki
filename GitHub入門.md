@@ -74,6 +74,17 @@ github では wiki も git で管理されており、右のサイドバー下�
 ここは管理者以外に見えるのか分からないですが…。
 Collaborators の追加はここにあります。
 
+# その他の機能
+## README.md
+リポジトリのルートディレクトリに README.md を置いておくと、トップページに自動で表示されます。
+これを書き換えて commit, push すれば表示が変わります。
+
+## ホームページ
+http://yappy.github.io/Qol/
+
+リポジトリの gh-pages という名前のブランチを更新すると、その中身がそのままこのように web ページとして公開できます(設定は必要)。
+全く別の内容を持ったブランチになるので管理が怪しいとか、wiki は別リポジトリなのにどうなってるんだとか気にしてはいけません。
+
 # リンク集
 * github-cheat-sheet(日本語訳)
 https://github.com/jposts/github-cheat-sheet
