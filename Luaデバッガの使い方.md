@@ -142,3 +142,55 @@ Local variables:
 Upvalues:
 [  1] _ENV = (table)
 ```
+
+## ブレークポイントの設定
+ブレークポイント(実行中に特定の行で止まる機能)の使い方を説明します。
+一旦エラーが起きるコードはやめて、起動時 F12 でチャンク実行開始時に止めます。
+
+ソースファイルのもっと別の場所を見たい場合は `src` コマンドを使います。
+`<line>` は中心となる行番号、`<numlines>' は表示する行数、`-all` をつけると全行を出力します。
+ファイル名と行番号はデフォルトではカレントフレームのものが使われます。
+
+```
+[LuaDbg] > help src
+ソースファイルの表示
+Usage: src [-f <file>] [<line>] [-n <numlines>] [-all]
+
+[LuaDbg] > src -all
+ o    64: function update(keyinput)
+ o    65:   trace.perf("update start");
+      66:
+ o    67:   frame = frame + 1;
+      68:
+ o    69:   local amount = 4;
+ o    70:   if keyinput["UP"] then
+ o    71:     unyopos.y = unyopos.y - amount;
+      72:   end
+ o    73:   if keyinput["DOWN"] then
+ o    74:     unyopos.y = unyopos.y + amount;
+      75:   end
+ o    76:   if keyinput["LEFT"] then
+ o    77:     unyopos.x = unyopos.x - amount;
+      78:   end
+ o    79:   if keyinput["RIGHT"] then
+ o    80:     unyopos.x = unyopos.x + amount;
+      81:   end
+```
+
+70 行目にブレークポイントを設置してみましょう。
+ブレークポイント操作には `bp` コマンドを使います。
+やはりデフォルト値はカレントフレームのものが使われます。
+
+```
+[LuaDbg] > help bp
+ブレークポイントの設置/削除/表示
+Usage: bp [-d] [-f <filename>] [<line>...]
+
+ブレークポイントを設定します。引数を指定しない場合、ブレークポイント一覧を表示し
+ます。-d を指定すると削除します。
+
+[LuaDbg] > bp 70
+Breakpoints:
+[@../sampledata/test.lua]
+70
+```
