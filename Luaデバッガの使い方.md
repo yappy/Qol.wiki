@@ -81,3 +81,33 @@ Lua では関数は値の一種なので限界はありますが、一番左が�
 分からない場合は ? になることもあります。
 (main) は Lua チャンク(ファイル全体からなる1関数)、(Lua) が Lua 関数、(C) が C 関数を表します。
 @ 以下はファイル名と行番号です。
+
+## カレントフレームの設定と情報表示
+バックトレースを確認したら、次に情報を見たいフレーム番号を指定して `fr <frame_no>` コマンドを実行します。
+`fr <frame_no>` コマンドはカレントフレームを指定した番号に設定し、そのフレームの情報を表示します。
+パラメータなしで `fr` を呼ぶと、カレントフレームの情報を再度表示します。
+カレントフレームはデバッガに入るたびにスタックトップ (frame #0) に自動的に設定されます。
+
+```
+[LuaDbg] > fr 2
+[frame #2] test_error (Lua) @../sampledata/sub.lua:6
+ o     1: print("print test");
+ o     2: trace.write("alice", "takenoko", "takenoko", "alice");
+       3:
+       4: local function test_func()
+       5:   local function test_error()
+>o     6:     error("test error");
+ o     7:   end
+ o     8:   test_error();
+ o     9: end
+ o    10: test_func();
+      11:
+      12: -- inf loop test
+      13: -- while true do end
+      14:
+      15: -- file test
+ o    16: local a, b, c = sys.readFile("takenoko.txt");
+Local variables:
+Upvalues:
+[  1] _ENV = (table)
+```
