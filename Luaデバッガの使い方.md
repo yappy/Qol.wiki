@@ -151,6 +151,11 @@ Upvalues:
 `<line>` は中心となる行番号、`<numlines>' は表示する行数、`-all` をつけると全行を出力します。
 ファイル名と行番号はデフォルトではカレントフレームのものが使われます。
 
+行の見方
+* `o` はブレークポイント設置可能行を表します。
+* `*` はブレークポイント設置行を表します。
+* `>` は現在実行中の行を表します。
+
 ```
 [LuaDbg] > help src
 ソースファイルの表示
@@ -198,9 +203,85 @@ Breakpoints:
 ```
 
 ブレークポイントを設定したら、`c` (continue) コマンドで実行を再開します。
+(F12 が複数の関数に効いてしまう場合は目当てのブレークポイントで止まるまで `c` コマンドを実行してください)
 
-## 実行再開コマンドの種類
-* `c` 続行(continue)
-* `s` ステップイン(step)
-* `n` ステップオーバー(next)
-* `out` ステップアウト
+```
+[LuaDbg] ***** break *****
+? (Lua) @../sampledata/test.lua:70
+ o    60: function exit()
+ o    61:   sound.stopBgm();
+ o    62: end
+      63:
+ o    64: function update(keyinput)
+ o    65:   trace.perf("update start");
+      66:
+ o    67:   frame = frame + 1;
+      68:
+ o    69:   local amount = 4;
+>*    70:   if keyinput["UP"] then
+ o    71:     unyopos.y = unyopos.y - amount;
+      72:   end
+ o    73:   if keyinput["DOWN"] then
+ o    74:     unyopos.y = unyopos.y + amount;
+      75:   end
+ o    76:   if keyinput["LEFT"] then
+ o    77:     unyopos.x = unyopos.x - amount;
+      78:   end
+ o    79:   if keyinput["RIGHT"] then
+ o    80:     unyopos.x = unyopos.x + amount;
+[LuaDbg] "help" command for usage
+[LuaDbg] >
+```
+
+スタックトップの状況を `fr` で確認すると
+
+```
+[LuaDbg] > fr
+[frame #0] ? (Lua) @../sampledata/test.lua:70
+ o    60: function exit()
+ o    61:   sound.stopBgm();
+ o    62: end
+      63:
+ o    64: function update(keyinput)
+ o    65:   trace.perf("update start");
+      66:
+ o    67:   frame = frame + 1;
+      68:
+ o    69:   local amount = 4;
+>*    70:   if keyinput["UP"] then
+ o    71:     unyopos.y = unyopos.y - amount;
+      72:   end
+ o    73:   if keyinput["DOWN"] then
+ o    74:     unyopos.y = unyopos.y + amount;
+      75:   end
+ o    76:   if keyinput["LEFT"] then
+ o    77:     unyopos.x = unyopos.x - amount;
+      78:   end
+ o    79:   if keyinput["RIGHT"] then
+ o    80:     unyopos.x = unyopos.x + amount;
+Local variables:
+[  1] keyinput = (table)
+[  2] amount = (number) 4
+Upvalues:
+[  1] _ENV = (table)
+[  2] frame = (number) 1
+[  3] unyopos = (table)
+[  4] add_co = (function)
+[  5] colist = (table)
+```
+
+現在位置のほかに、この関数フレームの持っているローカル変数や upvalue 情報が表示されています。
+
+### ローカル変数
+この関数内で `local x;` のようにローカル宣言した変数の他、この関数の引数もローカル変数として扱われています。
+
+### upvalue (上位値)
+この関数の外側の関数で宣言されたローカル変数です。
+ある関数が、どの外側の変数に参照を持つかはコンパイル時に決定され、使わなかった外部変数はここに表示されることもないことに注意してください。
+`_ENV` はグローバル変数テーブルです(グローバル変数へのアクセスは `_ENV.var` のようにコンパイルされるのでした)。
+
+### 実行再開コマンドの種類
+* `c` 続行(continue) 実行を再開します。ブレークポイントやエラーが発生するまで停止しません。
+* `s` ステップイン(step) 次の行まで実行します。関数の中に入った場合、その中の最初の行で停止します。
+* `n` ステップオーバー(next) 次の行まで実行します。関数の中に入った場合、そこから返ってくるまで停止しません。
+* `out` ステップアウト 現在いる関数から抜けるまで実行します。
