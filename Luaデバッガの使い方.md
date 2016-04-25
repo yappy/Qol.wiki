@@ -374,3 +374,6 @@ Breakpoints:
 [LuaDbg] > c
 [LuaDbg] continue...
 ```
+
+## ウォッチ式
+ブレーク時に自動で eval される式を登録できます。
