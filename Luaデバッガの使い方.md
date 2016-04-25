@@ -42,3 +42,37 @@ bp [-d] [-f <filename>] [<line>...]
 ## エラーで止める
 Lua の実行時エラーが発生すると自動でデバッガに入ります。
 `error()` 関数や `assert()` 関数で自発的にエラーを起こす手もあります。
+
+# 状況の確認
+(自動で大まかな情報が出ることもありますが)まずは現在の実行位置を把握しましょう。
+
+例: エラーが起きました(わざと起こしました)。
+```
+[LuaDbg] ***** Lua error occurred *****
+../sampledata/sub.lua:6: test error
+stack traceback:
+        [C]: in function 'error'
+        ../sampledata/sub.lua:6: in local 'test_error'
+        ../sampledata/sub.lua:8: in local 'test_func'
+        ../sampledata/sub.lua:10: in main chunk
+        [C]: in field 'include'
+        ../sampledata/test.lua:15: in main chunk
+[LuaDbg] Check "bt" and "fr <callstack>"
+[LuaDbg] "help" command for usage
+```
+
+## バックトレースの確認
+バックトレース(関数の呼び出し履歴)は `bt` コマンドで表示できます。
+
+```
+[LuaDbg] > bt
+[frame #0] ? (C) =[C]:-1
+[frame #1] error (C) =[C]:-1
+[frame #2] test_error (Lua) @../sampledata/sub.lua:6
+[frame #3] test_func (Lua) @../sampledata/sub.lua:8
+[frame #4] ? (main) @../sampledata/sub.lua:10
+[frame #5] include (C) =[C]:-1
+[frame #6] ? (main) @../sampledata/test.lua:15
+```
+
+
