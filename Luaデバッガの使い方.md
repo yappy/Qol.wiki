@@ -360,4 +360,17 @@ K   (string) x
 V   (number) 0
 ```
 
-`c` コマンドで再開してみると、うにょうにょの座標が (0, 0) に変わっています(画像略)。
+テーブルの内容が変わっています。
+ブレークポイントを消して `c` コマンドで再開してみると、うにょうにょの座標が (0, 0) に変わっています(画像略)。
+
+```
+[LuaDbg] > bp -d 70
+Breakpoints:
+[@../sampledata/sub.lua]
+(No breakpoints)
+[@../sampledata/test.lua]
+(No breakpoints)
+
+[LuaDbg] > c
+[LuaDbg] continue...
+```
