@@ -1,5 +1,10 @@
-* github-cheat-sheet(日本語訳)
-https://github.com/jposts/github-cheat-sheet
+# 初めての方へ
+github へ登録してください。
+プライベートリポジトリ(他の人から中身の見えない設定)を持たないなら課金は必要ありません。
+以下で説明しますが、ログインすれば Issues 等が見えるようになると思います。
+
+その後、アカウント名を教えていただければ Collaborators に追加します。
+これは、このリポジトリへの書き込みアクセス権の付与となります。
 
 ## Code タブ
 リポジトリの内容を web から見ることができます。
@@ -60,3 +65,9 @@ github では wiki も git で管理されており、右のサイドバー下�
 色んな統計情報が見れます。
 特にネットワークグラフ (https://github.com/yappy/Qol/network) は枝分かれが視覚的に見えるので有用かもしれません。
 実はネットワークグラフは常に右上に表示されている "Fork" ボタンの右の数字がショートカットになっています。
+
+## Options タブ
+
+# リンク集
+* github-cheat-sheet(日本語訳)
+https://github.com/jposts/github-cheat-sheet
