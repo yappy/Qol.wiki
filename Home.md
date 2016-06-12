@@ -8,7 +8,7 @@
 * 納得のいく音楽が作りたい人
 * ホワイト(必須)
 
-![スクリーンショット](./ss.png)
+![スクリーンショット](https://github.com/yappy/Qol/wiki/ss.png)
 
 ## Main Menu
 * 全体向け
